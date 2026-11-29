@@ -7,7 +7,7 @@ class TabletSignUpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: ConstrainedBox(constraints: BoxConstraints(
+      child: ConstrainedBox(constraints: const BoxConstraints(
         maxWidth: 500,
       ),
        child: Padding(
@@ -21,12 +21,12 @@ class TabletSignUpScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: Icon(Icons.arrow_back),
+            icon: const Icon(Icons.arrow_back, size: 30),
                    ),
            
            const SizedBox(height: 15),
            
-              SignUpContent(),
+              const SignUpContent(),
            
             ],
            ),

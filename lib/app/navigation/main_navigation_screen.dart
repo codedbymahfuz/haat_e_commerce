@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haat_e_commerce/app/navigation/cubit/main_navigation_cubit.dart';
 import 'package:haat_e_commerce/app/navigation/cubit/main_navigation_state.dart';
 import 'package:haat_e_commerce/core/theme/app_colors.dart';
+import 'package:haat_e_commerce/features/auth/domain/entity/user_entity.dart';
 import 'package:haat_e_commerce/features/cart/presentation/pages/product_cart_screen.dart';
 import 'package:haat_e_commerce/features/cart/presentation/pages/product_wishlist.dart';
 import 'package:haat_e_commerce/features/home/presentation/pages/home_screen.dart';
@@ -10,20 +11,34 @@ import 'package:haat_e_commerce/features/product/presentation/pages/product_shop
 import 'package:haat_e_commerce/features/profile/presentation/pages/profile_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
-  const MainNavigationScreen({super.key});
+  final UserEntity? userData;
+  
+  const MainNavigationScreen({
+    super.key,
+     this.userData,
+   
+  });
 
   @override
   State<MainNavigationScreen> createState() => _MainNavigationScreenState();
 }
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
-  final List<Widget> _pages = [
-    HomeScreen(),
-    ProductShopScreen(),
-    ProductWishlist(),
-    ProductCartScreen(),
-    ProfileScreen(),
-  ];
+  late final List<Widget> _pages;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _pages = [
+      HomeScreen(userData: widget.userData),
+      ProductShopScreen(),
+      ProductWishlist(),
+      ProductCartScreen(),
+      ProfileScreen(userData: widget.userData),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = TextTheme.of(context);

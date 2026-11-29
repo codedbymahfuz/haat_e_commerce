@@ -43,4 +43,30 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+
+
+
+# Firebase Configuration
 /android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist
+/macos/Runner/GoogleService-Info.plist
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Firebase Admin SDK
+serviceAccountKey.json
+firebase-adminsdk-*.json
+
+# Android Signing Keys
+*.jks
+*.keystore
+key.properties
+
+# Generated Files
+.flutter-plugins
+
+

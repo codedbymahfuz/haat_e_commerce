@@ -18,12 +18,12 @@ class MobileSignUpScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.pop(context);
               },
-              icon: Icon(Icons.arrow_back),
+              icon: const Icon(Icons.arrow_back, size: 30),
             ),
         
             const SizedBox(height: 15),
         
-            SignUpContent(),
+            const SignUpContent(),
           ],
         ),
       ),

@@ -1,0 +1,98 @@
+{
+  "project_info": {
+    "project_number": "247955515195",
+    "project_id": "haat-e-commerce",
+    "storage_bucket": "haat-e-commerce.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:247955515195:android:59cb5ac18a3b9bfecb391e",
+        "android_client_info": {
+          "package_name": "com.example.admin_hat_bazar"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "247955515195-ha6pil1sp4d4l1srtcrr2innugr194n1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzkLYrKVjl_CkyyVxNtjhkRH5Y0lVp8E0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "247955515195-ha6pil1sp4d4l1srtcrr2innugr194n1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "247955515195-4m6gq0b6uj35nddarm5tsbsfq4o1fcrg.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.adminHatBazar"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:247955515195:android:4365b27697710fd9cb391e",
+        "android_client_info": {
+          "package_name": "com.example.haat_e_commerce"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "247955515195-td8m7rubdnjns4cfkv3radtolaonnbh2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.haat_e_commerce",
+            "certificate_hash": "e93454d7a8bc2c5bf5c920a96a0242708c1213b1"
+          }
+        },
+        {
+          "client_id": "247955515195-ha6pil1sp4d4l1srtcrr2innugr194n1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzkLYrKVjl_CkyyVxNtjhkRH5Y0lVp8E0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "247955515195-ha6pil1sp4d4l1srtcrr2innugr194n1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "247955515195-4m6gq0b6uj35nddarm5tsbsfq4o1fcrg.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.adminHatBazar"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1",
+  "hosting": {
+    "public": "hosting_public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

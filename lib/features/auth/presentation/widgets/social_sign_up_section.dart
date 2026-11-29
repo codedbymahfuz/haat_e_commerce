@@ -1,6 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:haat_e_commerce/core/theme/app_colors.dart';
+import 'package:haat_e_commerce/features/auth/presentation/pages/sign_in_screen.dart';
+import 'package:haat_e_commerce/features/auth/presentation/widgets/labeled_divider.dart';
+import 'package:haat_e_commerce/features/auth/presentation/widgets/social_sign_buttons.dart';
 
 class SocialSignUpSection extends StatefulWidget {
   const SocialSignUpSection({super.key});
@@ -17,8 +19,17 @@ class _SocialSignUpSectionState extends State<SocialSignUpSection> {
     super.initState();
     _loginRecognizer = TapGestureRecognizer()
       ..onTap = () {
-        Navigator.pushNamed(context, '/login');
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const SignInScreen()),
+        );
       };
+  }
+
+  @override
+  void dispose() {
+    _loginRecognizer.dispose();
+    super.dispose();
   }
 
   @override
@@ -26,68 +37,16 @@ class _SocialSignUpSectionState extends State<SocialSignUpSection> {
     final theme = TextTheme.of(context);
     return Column(
       children: [
-        Row(
-          children: [
-            Expanded(child: Divider(color: AppColors.grey, indent: 12)),
-
-            const SizedBox(width: 8),
-
-            Text('or sign up with', style: theme.labelMedium),
-
-            const SizedBox(width: 8),
-
-            Expanded(child: Divider(color: AppColors.grey, endIndent: 12)),
-          ],
-        ),
+        const LabeledDivider(),
 
         const SizedBox(height: 20),
 
-        Row(
-          children: [
-            Expanded(
-              child: _buildSocialButton(
-                theme: theme,
-                title: 'Google',
-                onTap: () => debugPrint('Google button Click'),
-              ),
-            ),
-
-            Expanded(
-              child: _buildSocialButton(
-                theme: theme,
-                title: 'Facebook',
-                onTap: () => debugPrint('Facebook button Click'),
-              ),
-            ),
-          ],
-        ),
+        const SocialSignInButtons(),
 
         const SizedBox(height: 20),
 
         _buildSignInText(theme),
       ],
-    );
-  }
-
-  Widget _buildSocialButton({
-    required TextTheme theme,
-    required String title,
-    void Function()? onTap,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 20, right: 20),
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: AppColors.softGreen,
-            borderRadius: BorderRadius.circular(10),
-          ),
-
-          child: Center(child: Text(title, style: theme.headlineSmall)),
-        ),
-      ),
     );
   }
 

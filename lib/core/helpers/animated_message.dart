@@ -108,7 +108,7 @@ class _AnimatedMessageViewState extends State<_AnimatedMessageView>
       
                 borderRadius: BorderRadius.circular(14),
                 child: Container(
-                  height: 50,
+                  
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 14,
@@ -127,7 +127,7 @@ class _AnimatedMessageViewState extends State<_AnimatedMessageView>
                       widget.icon,
 
                       const SizedBox(width: 12),
-                      Text(widget.message, style: widget.messageStyle),
+                      Flexible(child: Text(widget.message, style: widget.messageStyle)),
                     ],
                   ),
                 ),

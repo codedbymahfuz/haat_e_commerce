@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:haat_e_commerce/core/helpers/animated_message.dart';
 import 'package:haat_e_commerce/core/theme/app_colors.dart';
 import 'package:haat_e_commerce/core/widgets/primary_button.dart';
+import 'package:haat_e_commerce/features/auth/domain/entity/user_entity.dart';
+import 'package:haat_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:haat_e_commerce/features/auth/presentation/bloc/auth_event.dart';
+import 'package:haat_e_commerce/features/auth/presentation/bloc/auth_state.dart';
+import 'package:haat_e_commerce/features/auth/presentation/pages/sign_in_screen.dart';
 import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/profile_stats_section.dart';
 import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/user_profile_header.dart';
 
 class DesktopProfileScreenLayout extends StatelessWidget {
-  const DesktopProfileScreenLayout({super.key});
+  final UserEntity? userData;
+  const DesktopProfileScreenLayout({super.key, this.userData});
 
   @override
   Widget build(BuildContext context) {
@@ -27,16 +35,41 @@ class DesktopProfileScreenLayout extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const SizedBox(height: 50),
-              const UserProfileHeader(),
+              UserProfileHeader(userData: userData),
               const SizedBox(height: 25),
               const SizedBox(width: 700, child: ProfileStatsSection()),
               const SizedBox(height: 100),
-              SizedBox(width: 350, child: PrimaryButton(
-                title: 'Sign out',
-                onTap: () {
-                Navigator.pushNamedAndRemoveUntil(context, 
-                '/login', (route)=> false);
-              },
+              SizedBox(
+                width: 350,
+                child: BlocConsumer<AuthBloc, AuthState>(
+                  listener: (context, state) {
+                    if (state is LogOutSuccess) {
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(builder: (context) => SignInScreen()),
+                        (route) => false,
+                      );
+
+                      return AnimatedMessage.show(
+                        context,
+                        message: 'You have successfully signed out',
+                        textStyle: TextTheme.of(context).headlineSmall,
+                        icon: Icon(
+                          Icons.done,
+                          color: AppColors.accent,
+                          size: 25,
+                        ),
+                      );
+                    }
+                  },
+                  builder: (context, state) {
+                    return PrimaryButton(
+                      title: 'Sign out',
+                      onTap: () {
+                        context.read<AuthBloc>().add(LogoutEvent());
+                      },
+                    );
+                  },
                 ),
               ),
             ],
