@@ -10,16 +10,13 @@ class SignInScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: ResponsiveLayout(
+    return const Material(
+      color: AppColors.background,
+      child: ResponsiveLayout(
         mobile: MobileSignInScreen(),
         tablet: TabletSignInScreen(),
         desktop: DesktopSignInScreen(),
-        ),
+      ),
     );
   }
-
- 
 }

@@ -6,6 +6,7 @@ class PrimaryButton extends StatelessWidget {
   final String title;
   final void Function()? onTap;
   final Color? buttonColor;
+  final bool isLoading;
   final TextStyle? textStyle;
   final BoxBorder? border;
 
@@ -15,6 +16,7 @@ class PrimaryButton extends StatelessWidget {
     this.onTap,
     this.padding,
     this.buttonColor,
+    this.isLoading = false,
     this.textStyle, this.border,
   });
 
@@ -32,7 +34,11 @@ class PrimaryButton extends StatelessWidget {
         ),
 
         child: Center(
-          child: Text(
+          child: isLoading ? SizedBox(
+            height: 25,
+            width: 25,
+          )
+           : Text(
             title,
             style:
                 textStyle ??

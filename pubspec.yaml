@@ -13,6 +13,13 @@ dependencies:
   cupertino_icons: ^1.0.8
   carousel_slider: ^5.1.2
   flutter_bloc: ^9.1.1
+  firebase_core: ^5.1.0
+  firebase_auth: ^7.0.1
+  cloud_firestore: ^7.1.0
+  google_sign_in: ^6.2.1
+  equatable: ^3.0.0
+  go_router: ^17.3.0
+  external_app_launcher: ^4.0.4
 
 dev_dependencies:
   flutter_test:

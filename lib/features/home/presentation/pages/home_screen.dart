@@ -5,18 +5,32 @@ import 'package:haat_e_commerce/core/product_list/list_map.dart';
 import 'package:haat_e_commerce/core/widgets/cart_button.dart';
 import 'package:haat_e_commerce/core/widgets/product_card_gridview.dart';
 import 'package:haat_e_commerce/core/widgets/search_box.dart';
+import 'package:haat_e_commerce/features/auth/domain/entity/user_entity.dart';
 import 'package:haat_e_commerce/features/home/presentation/pages/widgets/home_flash_deals_section.dart';
 import 'package:haat_e_commerce/features/home/presentation/pages/widgets/home_categories_section.dart';
 import 'package:haat_e_commerce/features/home/presentation/pages/widgets/banner_card.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final UserEntity? userData;
+
+  const HomeScreen({super.key, required this.userData});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  UserEntity? user;
+
+  late bool guestUser;
+
+  @override
+  void initState() {
+    super.initState();
+    guestUser = widget.userData == null;
+    user = widget.userData;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = TextTheme.of(context);
@@ -26,8 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          
-          _homeHeadLine(theme),
+          _homeHeadLine(theme, user, guestUser),
           const SizedBox(height: 13),
           Expanded(
             child: SingleChildScrollView(
@@ -73,17 +86,26 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _homeHeadLine(TextTheme theme) {
+  Widget _homeHeadLine(
+    TextTheme theme,
+    UserEntity? userData,
+    bool guestUser,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Delivery to Sarishabari', style: theme.labelMedium),
+            Text(
+              guestUser ? '' : 'Delivery to Sarishabari',
+              style: theme.labelMedium,
+            ),
             const SizedBox(height: 7),
             Text(
-              'Hi, Mahfuz',
+              guestUser
+                  ? 'Welcome, Guest!'
+                  : 'Welcome, ${user?.name ?? 'User'}!',
               textAlign: TextAlign.start,
               style: theme.titleMedium?.copyWith(fontSize: 17),
             ),

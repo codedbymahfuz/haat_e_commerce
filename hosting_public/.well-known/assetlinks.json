@@ -1,0 +1,15 @@
+
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.haat_e_commerce",
+      "sha256_cert_fingerprints": [
+        "FD:63:54:62:D4:E3:56:DD:CB:CD:FC:AC:E5:5C:F3:A1:27:51:F8:7B:62:9F:2F:E3:9F:04:1C:E5:28:E4:B6:A8"
+      ]
+    }
+  }
+]
