@@ -13,7 +13,7 @@ class HomeCategoriesSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Categories', style: theme.headlineMedium),
+        Text('Categories', style: theme.titleLarge),
 
         const SizedBox(height: 10),
         SingleChildScrollView(

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:haat_e_commerce/core/theme/app_colors.dart';
 
 class SettingsSection extends StatelessWidget {
-  const SettingsSection({super.key});
+   final bool userAuthorize;
+  const SettingsSection({super.key, this.userAuthorize = false});
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +13,8 @@ class SettingsSection extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       children: [
-        _settingsOptionItem(
+        if(userAuthorize)...[
+          _settingsOptionItem(
           onTap: () => debugPrint('My orders Click'),
           title: 'My orders',
           icon: Icons.shopping_bag_outlined,
@@ -46,6 +48,30 @@ class SettingsSection extends StatelessWidget {
           icon: Icons.help,
           theme: theme,
         ),
+
+        ],
+
+        _settingsOptionItem(
+          onTap: () => debugPrint('Track order Click'),
+          title: 'Track an order',
+          icon: Icons.track_changes,
+          theme: theme,
+        ),
+
+        _settingsOptionItem(
+          onTap: () => debugPrint('Dark mode Click'),
+          title: 'Dark mode',
+          icon: Icons.mood,
+          theme: theme,
+        ),
+
+        _settingsOptionItem(
+          onTap: () => debugPrint('Help & support Click'),
+          title: 'Help & support',
+          icon: Icons.help,
+          theme: theme,
+        ),
+        
       ],
     );
   }

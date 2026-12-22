@@ -12,9 +12,6 @@ class DetailsMobileLayout extends StatefulWidget {
 class _DetailsMobileLayoutState extends State<DetailsMobileLayout> {
   @override
   Widget build(BuildContext context) {
-    
-
-
     return Scaffold(
       backgroundColor: AppColors.background,
       body: Padding(
@@ -23,5 +20,4 @@ class _DetailsMobileLayoutState extends State<DetailsMobileLayout> {
       ),
     );
   }
-  }
-
+}

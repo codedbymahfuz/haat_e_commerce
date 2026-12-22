@@ -34,7 +34,9 @@ class CartTotalAmount extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Delivery', style: theme.labelMedium),
-              Text('Free', style: theme.headlineSmall?.copyWith(fontSize: 13)),
+              Text('Free', style: theme.labelMedium?.copyWith(
+                color: AppColors.accent
+              )),
             ],
           ),
 

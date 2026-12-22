@@ -16,7 +16,7 @@ class ProductShopScreen extends StatefulWidget {
 }
 
 class _ProductShopScreenState extends State<ProductShopScreen> {
-  String selectedSort = 'Popular';
+  String selectedSort = 'Default';
 
   final List<String> categories = [
     'All',
@@ -27,6 +27,7 @@ class _ProductShopScreenState extends State<ProductShopScreen> {
   ];
 
   final List<String> sortOptions = [
+    'Default',
     'Popular',
     'Newest',
     'Top Rated',
@@ -39,49 +40,55 @@ class _ProductShopScreenState extends State<ProductShopScreen> {
     final theme = TextTheme.of(context);
 
     return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: Column(
-          children: [
-            
-            _buildHeader(),
-            const SizedBox(height: 20),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _buildCategoryList(theme),
-                    const SizedBox(height: 18),
-                    _buildSortDropdown(theme),
-                    const SizedBox(height: 10),
-                    ProductCardGridView(productsItem: products),
-                  ],
-                ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      child: Column(
+        children: [
+          _buildHeader(),
+          const SizedBox(height: 20),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  _buildCategoryList(theme),
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      Text(
+                        '${products.length} products',
+                        style: theme.titleSmall?.copyWith(fontSize: 14),
+                      ),
+
+                      const Spacer(),
+
+                      _buildSortDropdown(theme),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  ProductCardGridView(productsItem: products),
+                ],
               ),
             ),
-          ],
-        ),
-      );
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildCategoryList(TextTheme theme) {
     return BlocBuilder<MainNavigationCubit, MainNavigationState>(
       builder: (context, state) {
         final current = state.selectedCategory.toLowerCase();
-
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
             children: categories.map((category) {
               final isSelected = current == category.toLowerCase();
 
-              
-
               return _buildCategoryButton(
                 buttonName: category,
                 theme: theme,
                 isSelect: isSelected,
                 onTap: () {
-                 
                   context.read<MainNavigationCubit>().changeTabAndCategory(
                     1,
                     category.toLowerCase(),
@@ -95,49 +102,68 @@ class _ProductShopScreenState extends State<ProductShopScreen> {
     );
   }
 
-  Widget _buildSortDropdown(TextTheme theme) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          '${products.length} products',
-          style: theme.titleSmall?.copyWith(fontSize: 14),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            border: Border.all(color: AppColors.border),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: selectedSort,
-              icon: const Icon(Icons.keyboard_arrow_down, size: 20),
-              isDense: true,
-              dropdownColor: AppColors.primary,
-              items: sortOptions.map((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(
-                    'Sort: $value',
-                    style: const TextStyle(fontSize: 14),
+ Widget _buildSortDropdown(TextTheme theme) {
+  return Align(
+    alignment: Alignment.centerRight, 
+    child: PopupMenuButton<String>(
+      onSelected: (String newValue) {
+        setState(() {
+          selectedSort = newValue;
+        });
+      },
+      offset: const Offset(0, 50), 
+      itemBuilder: (BuildContext context) {
+        return sortOptions.map((String value) {
+          return PopupMenuItem<String>(
+            value: value,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.label_outline, size: 20),
+                const SizedBox(width: 8),
+                Text(
+                  value,
+                  style: theme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
                   ),
-                );
-              }).toList(),
-              onChanged: (String? newValue) {
-                if (newValue != null) {
-                  setState(() {
-                    selectedSort = newValue;
-                  });
-                }
-              },
+                ),
+              ],
             ),
-          ),
+          );
+        }).toList();
+      },
+      
+      child: Container(
+        height: 45,
+        padding: const EdgeInsets.only(left: 12, right: 8),
+        decoration: BoxDecoration(
+          color: AppColors.primary,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.border, width: 1),
         ),
-      ],
-    );
-  }
+        child: Row(
+          mainAxisSize: MainAxisSize.min, 
+          children: [
+            Text(
+              selectedSort,
+              style: theme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w400,
+                fontSize: 14,
+              ),
+            ),
+            const SizedBox(width: 4), 
+            const Icon(
+              Icons.arrow_drop_down,
+              size: 26,
+              color: AppColors.textPrimary,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
 
   Widget _buildCategoryButton({
     required String buttonName,
@@ -152,16 +178,13 @@ class _ProductShopScreenState extends State<ProductShopScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
           decoration: BoxDecoration(
-            color: isSelect ? AppColors.textPrimary : AppColors.primary,
+            color: isSelect ? AppColors.softGreen : AppColors.primary,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: Text(
-            buttonName,
-            style: theme.titleMedium?.copyWith(
-              color: isSelect ? AppColors.primary : null,
+            border: Border.all(
+              color: isSelect ? AppColors.accent : AppColors.border,
             ),
           ),
+          child: Text(buttonName, style: theme.titleMedium),
         ),
       ),
     );

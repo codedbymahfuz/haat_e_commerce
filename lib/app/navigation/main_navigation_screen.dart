@@ -10,33 +10,36 @@ import 'package:haat_e_commerce/features/home/presentation/pages/home_screen.dar
 import 'package:haat_e_commerce/features/product/presentation/pages/product_shop_screen.dart';
 import 'package:haat_e_commerce/features/profile/presentation/pages/profile_screen.dart';
 
+
 class MainNavigationScreen extends StatefulWidget {
   final UserEntity? userData;
-  
+
   const MainNavigationScreen({
     super.key,
-     this.userData,
-   
+    this.userData,
   });
 
   @override
-  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
+  State<MainNavigationScreen> createState() =>
+      _MainNavigationScreenState();
 }
 
-class _MainNavigationScreenState extends State<MainNavigationScreen> {
-  late final List<Widget> _pages;
+class _MainNavigationScreenState
+    extends State<MainNavigationScreen> {
 
-  @override
-  void initState() {
-    super.initState();
+  final List<Widget?> _pages = List.filled(5, null);
 
-    _pages = [
-      HomeScreen(userData: widget.userData),
-      ProductShopScreen(),
-      ProductWishlist(),
-      ProductCartScreen(),
-      ProfileScreen(userData: widget.userData),
+  
+  Widget _createPage(int index) {
+    final builders = [
+      () => HomeScreen(userData: widget.userData),
+      () => const ProductShopScreen(),
+      () => const ProductWishlist(),
+      () => const ProductCartScreen(),
+      () => ProfileScreen(userData: widget.userData),
     ];
+
+    return builders[index]();
   }
 
   @override
@@ -46,23 +49,34 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     return BlocBuilder<MainNavigationCubit, MainNavigationState>(
       builder: (context, state) {
         final currentIndex = state.tabIndex;
+
+        
+        _pages[currentIndex] ??= _createPage(currentIndex);
+
         return Scaffold(
           backgroundColor: AppColors.background,
           appBar: _appBar(),
+
           body: MediaQuery.removePadding(
             context: context,
             removeTop: true,
             removeBottom: true,
-            child: IndexedStack(index: currentIndex, children: _pages),
+            child: IndexedStack(
+              index: currentIndex,
+              children: _pages
+                  .map(
+                    (page) => page ?? const SizedBox.shrink(),
+                  )
+                  .toList(),
+            ),
           ),
 
           bottomNavigationBar: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 450),
+            constraints: const BoxConstraints(maxWidth: 450),
             child: Container(
               height: 70,
               decoration: BoxDecoration(
                 color: AppColors.primary,
-
                 border: Border.all(color: AppColors.border),
               ),
               child: Row(
@@ -74,6 +88,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                     currentIndex,
                     theme,
                   ),
+
                   _buildNavigationBar(
                     Icons.shopping_bag,
                     "Shop",
@@ -81,6 +96,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                     currentIndex,
                     theme,
                   ),
+
                   _buildNavigationBar(
                     Icons.favorite_outline,
                     "Saved",
@@ -89,7 +105,11 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                     theme,
                   ),
 
-                  _buildCartNavigationBar(3, currentIndex, theme),
+                  _buildCartNavigationBar(
+                    3,
+                    currentIndex,
+                    theme,
+                  ),
 
                   _buildNavigationBar(
                     Icons.person,
@@ -125,7 +145,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     int currentIndex,
     TextTheme theme,
   ) {
-    bool isSelected = currentIndex == tabIndex;
+    final isSelected = currentIndex == tabIndex;
+
     return Expanded(
       child: GestureDetector(
         onTap: () {
@@ -139,12 +160,17 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           children: [
             Icon(
               icon,
-              color: isSelected ? AppColors.accent : AppColors.subtitle,
+              color: isSelected
+                  ? AppColors.accent
+                  : AppColors.subtitle,
             ),
 
             const SizedBox(height: 3),
 
-            Text(label, style: theme.labelMedium?.copyWith(fontSize: 13)),
+            Text(
+              label,
+              style: theme.labelMedium?.copyWith(fontSize: 13),
+            ),
           ],
         ),
       ),
@@ -176,7 +202,9 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
               children: [
                 Icon(
                   Icons.shopping_cart,
-                  color: isSelected ? AppColors.accent : AppColors.subtitle,
+                  color: isSelected
+                      ? AppColors.accent
+                      : AppColors.subtitle,
                   size: 24,
                 ),
 
@@ -196,8 +224,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                       ),
                       child: Center(
                         child: Text(
-                          cartItem > 99 ? '99+' : cartItem.toString(),
-                          style: TextStyle(
+                          cartItem > 99
+                              ? '99+'
+                              : cartItem.toString(),
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
@@ -211,7 +241,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
             const SizedBox(height: 3),
 
-            Text('Cart', style: theme.labelMedium?.copyWith(fontSize: 13)),
+            Text(
+              'Cart',
+              style: theme.labelMedium?.copyWith(fontSize: 13),
+            ),
           ],
         ),
       ),

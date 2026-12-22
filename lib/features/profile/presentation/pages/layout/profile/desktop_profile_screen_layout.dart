@@ -13,10 +13,18 @@ import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/user
 
 class DesktopProfileScreenLayout extends StatelessWidget {
   final UserEntity? userData;
-  const DesktopProfileScreenLayout({super.key, this.userData});
+  final bool userAuthorize;
+
+  const DesktopProfileScreenLayout({
+    super.key,
+    this.userData,
+    this.userAuthorize = false,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final bool isAuthorized = userAuthorize || userData != null;
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -25,7 +33,12 @@ class DesktopProfileScreenLayout extends StatelessWidget {
           color: AppColors.primary,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [SizedBox(height: 30), _ProfileSidebarMenu()],
+            children: [
+              const SizedBox(height: 30),
+              _ProfileSidebarMenu(
+                userAuthorize: isAuthorized,
+              ),
+            ],
           ),
         ),
 
@@ -35,43 +48,56 @@ class DesktopProfileScreenLayout extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const SizedBox(height: 50),
-              UserProfileHeader(userData: userData),
-              const SizedBox(height: 25),
-              const SizedBox(width: 700, child: ProfileStatsSection()),
-              const SizedBox(height: 100),
-              SizedBox(
-                width: 350,
-                child: BlocConsumer<AuthBloc, AuthState>(
-                  listener: (context, state) {
-                    if (state is LogOutSuccess) {
-                      Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute(builder: (context) => SignInScreen()),
-                        (route) => false,
-                      );
 
-                      return AnimatedMessage.show(
-                        context,
-                        message: 'You have successfully signed out',
-                        textStyle: TextTheme.of(context).headlineSmall,
-                        icon: Icon(
-                          Icons.done,
-                          color: AppColors.accent,
-                          size: 25,
-                        ),
-                      );
-                    }
-                  },
-                  builder: (context, state) {
-                    return PrimaryButton(
-                      title: 'Sign out',
-                      onTap: () {
-                        context.read<AuthBloc>().add(LogoutEvent());
-                      },
-                    );
-                  },
-                ),
+              UserProfileHeader(userData: userData),
+
+              const SizedBox(height: 25),
+
+              const SizedBox(
+                width: 700,
+                child: ProfileStatsSection(),
               ),
+
+              const SizedBox(height: 100),
+
+              if (isAuthorized)
+                SizedBox(
+                  width: 350,
+                  child: BlocConsumer<AuthBloc, AuthState>(
+                    listener: (context, state) {
+                      if (state is LogOutSuccess) {
+                        Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SignInScreen(),
+                          ),
+                          (route) => false,
+                        );
+
+                        AnimatedMessage.show(
+                          context,
+                          message: 'You have successfully signed out',
+                          textStyle: TextTheme.of(context).headlineSmall,
+                          icon: const Icon(
+                            Icons.done,
+                            color: AppColors.accent,
+                            size: 25,
+                          ),
+                        );
+                      }
+                    },
+                    builder: (context, state) {
+                      return PrimaryButton(
+                        title: 'Sign out',
+                        onTap: () {
+                          if (state is AuthProgress) return;
+
+                          context.read<AuthBloc>().add(LogoutEvent());
+                        },
+                      );
+                    },
+                  ),
+                ),
             ],
           ),
         ),
@@ -81,7 +107,11 @@ class DesktopProfileScreenLayout extends StatelessWidget {
 }
 
 class _ProfileSidebarMenu extends StatelessWidget {
-  const _ProfileSidebarMenu();
+  final bool userAuthorize;
+
+  const _ProfileSidebarMenu({
+    required this.userAuthorize,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -89,47 +119,71 @@ class _ProfileSidebarMenu extends StatelessWidget {
 
     return Column(
       children: [
+        if (userAuthorize) ...[
+          _buildSidebarItem(
+            onTap: () {},
+            title: 'My orders',
+            icon: Icons.shopping_bag_outlined,
+            textTheme: textTheme,
+          ),
+
+          _customDivider(),
+
+          _buildSidebarItem(
+            onTap: () {},
+            title: 'Saved addresses',
+            icon: Icons.location_on_outlined,
+            textTheme: textTheme,
+          ),
+
+          _customDivider(),
+
+          _buildSidebarItem(
+            onTap: () {},
+            title: 'Payment method',
+            icon: Icons.payment_outlined,
+            textTheme: textTheme,
+          ),
+
+          _customDivider(),
+        ],
+
         _buildSidebarItem(
-          onTap: () {},
-          title: 'My orders',
-          icon: Icons.shopping_bag_outlined,
+          onTap: () => debugPrint('Track order Click'),
+          title: 'Track an order',
+          icon: Icons.track_changes,
           textTheme: textTheme,
         ),
+
         _customDivider(),
-        _buildSidebarItem(
-          onTap: () {},
-          title: 'Saved addresses',
-          icon: Icons.location_on_outlined,
-          textTheme: textTheme,
-        ),
-        _customDivider(),
-        _buildSidebarItem(
-          onTap: () {},
-          title: 'Payment method',
-          icon: Icons.payment_outlined,
-          textTheme: textTheme,
-        ),
-        _customDivider(),
+
         _buildSidebarItem(
           onTap: () {},
           title: 'Dark mode',
           icon: Icons.dark_mode_outlined,
           textTheme: textTheme,
         ),
+
         _customDivider(),
+
         _buildSidebarItem(
           onTap: () {},
           title: 'Help & support',
           icon: Icons.help_outline,
           textTheme: textTheme,
         ),
+
         _customDivider(),
       ],
     );
   }
 
   Widget _customDivider() {
-    return Divider(indent: 15, endIndent: 25, color: Colors.grey.shade200);
+    return Divider(
+      indent: 15,
+      endIndent: 25,
+      color: Colors.grey.shade200,
+    );
   }
 
   Widget _buildSidebarItem({
@@ -141,12 +195,23 @@ class _ProfileSidebarMenu extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 8,
+        ),
         child: Row(
           children: [
-            Icon(icon, color: AppColors.subtitle),
+            Icon(
+              icon,
+              color: AppColors.subtitle,
+            ),
+
             const SizedBox(width: 15),
-            Text(title, style: textTheme.titleMedium),
+
+            Text(
+              title,
+              style: textTheme.titleMedium,
+            ),
           ],
         ),
       ),

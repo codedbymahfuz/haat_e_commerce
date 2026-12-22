@@ -22,6 +22,11 @@ class AppTextTheme {
         color: AppColors.subtitle,
       ),
 
+       bodyMedium: const TextStyle(
+        fontSize: 14,
+        color: AppColors.subtitle,
+      ),
+
       labelMedium: const TextStyle(
         color: AppColors.subtitle,
         fontSize: 15,
@@ -29,26 +34,6 @@ class AppTextTheme {
         letterSpacing: 0.2,
       ),
 
-      headlineLarge: const TextStyle(
-        color: AppColors.subtitle,
-        fontSize: 13,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.2,
-      ),
-
-      headlineMedium: const TextStyle(
-        color: AppColors.textPrimary,
-        fontSize: 18,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.2,
-      ),
-
-      headlineSmall: const TextStyle(
-        color: AppColors.accent,
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.2,
-      ),
     );
   }
 }

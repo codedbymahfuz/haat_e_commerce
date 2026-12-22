@@ -12,22 +12,33 @@ import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/prof
 import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/user_profile_header.dart';
 import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/settings_section.dart';
 
+
 class ProfileScreenContent extends StatelessWidget {
   final UserEntity? userData;
-  const ProfileScreenContent({super.key, this.userData});
+  final bool userAuthorize;
+
+  const ProfileScreenContent({
+    super.key,
+    this.userData,
+    this.userAuthorize = false,
+  });
 
   @override
   Widget build(BuildContext context) {
-    
+    final bool isAuthorized = userAuthorize || userData != null;
+
     return SingleChildScrollView(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 10,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(height: 20),
 
-           UserProfileHeader(userData: userData),
+            UserProfileHeader(userData: userData),
 
             const SizedBox(height: 20),
 
@@ -39,36 +50,44 @@ class ProfileScreenContent extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            BlocConsumer<AuthBloc, AuthState>(
-              listener: (context, state) {
+            if (isAuthorized)
+              BlocConsumer<AuthBloc, AuthState>(
+                listener: (context, state) {
+                  if (state is LogOutSuccess) {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SignInScreen(),
+                      ),
+                      (route) => false,
+                    );
 
+                    AnimatedMessage.show(
+                      context,
+                      message: 'You have successfully signed out',
+                      textStyle: TextTheme.of(context).headlineSmall,
+                      icon: const Icon(
+                        Icons.done,
+                        color: AppColors.accent,
+                        size: 25,
+                      ),
+                    );
+                  }
+                },
+                builder: (context, state) {
+                  final isLoading = state is AuthProgress;
 
-                if (state is LogOutSuccess) {
-                  Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(builder: (context) => SignInScreen()),
-                    (route) => false,
+                  return PrimaryButton(
+                    title: 'Sign out',
+                    isLoading: isLoading,
+                    onTap: isLoading
+                        ? null
+                        : () {
+                            context.read<AuthBloc>().add(LogoutEvent());
+                          },
                   );
-
-                  return AnimatedMessage.show(
-                    context,
-                    message: 'You have successfully signed out',
-                    textStyle: TextTheme.of(context).headlineSmall,
-                    icon: Icon(Icons.done, color: AppColors.accent, size: 25),
-                  );
-                }
-              },
-              builder: (context, state) {
-                final isLoading = state is AuthProgress;
-                return PrimaryButton(
-                  title: 'Sign out',
-                  isLoading: isLoading,
-                  onTap: isLoading ? null : () {
-                    context.read<AuthBloc>().add(LogoutEvent());
-                  },
-                );
-              },
-            ),
+                },
+              ),
 
             const SizedBox(height: 30),
           ],

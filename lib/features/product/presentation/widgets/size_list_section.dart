@@ -12,8 +12,9 @@ class SizeListSection extends StatefulWidget {
 }
 
 class _SizeListSectionState extends State<SizeListSection> {
- 
   final List<String> sizeList = ['S', 'M', 'L', 'XL', 'XXL'];
+
+  String currentSelectSize = '';
 
   int selectSize = 0;
 
@@ -29,9 +30,24 @@ class _SizeListSectionState extends State<SizeListSection> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Size', style: theme.titleMedium?.copyWith(fontSize: 15)),
+              Row(
+                children: [
+                  Text(
+                    'Size',
+                    style: theme.titleMedium?.copyWith(fontSize: 15),
+                  ),
+
+                  const SizedBox(width: 10),
+
+                  Text(
+                    currentSelectSize,
+                    style: TextTheme.of(context).labelMedium,
+                  ),
+                ],
+              ),
+
               const SizedBox(height: 10),
-              _buildSizeListView(theme), 
+              _buildSizeListView(theme),
               const SizedBox(height: 10),
             ],
           );
@@ -42,14 +58,13 @@ class _SizeListSectionState extends State<SizeListSection> {
     );
   }
 
- 
   Widget _buildSizeListView(TextTheme theme) {
     return SizedBox(
       height: 40,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(), 
+        physics: const NeverScrollableScrollPhysics(),
         itemCount: sizeList.length,
         itemBuilder: (context, index) {
           final sizeItem = sizeList[index];
@@ -59,12 +74,13 @@ class _SizeListSectionState extends State<SizeListSection> {
             onTap: () {
               setState(() {
                 selectSize = index;
+                currentSelectSize = sizeItem;
               });
             },
             child: Padding(
               padding: const EdgeInsets.only(right: 10),
               child: Container(
-                width: 40,
+                width: 60,
                 decoration: BoxDecoration(
                   color: selected ? AppColors.softGreen : AppColors.primary,
                   borderRadius: BorderRadius.circular(10),
@@ -77,7 +93,9 @@ class _SizeListSectionState extends State<SizeListSection> {
                     sizeItem,
                     style: theme.labelMedium?.copyWith(
                       fontSize: 13,
-                      color: selected ? AppColors.accent : AppColors.textPrimary,
+                      color: selected
+                          ? AppColors.accent
+                          : AppColors.textPrimary,
                     ),
                   ),
                 ),

@@ -10,7 +10,7 @@ class TabletSignInScreen extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 500),
         child: const Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,

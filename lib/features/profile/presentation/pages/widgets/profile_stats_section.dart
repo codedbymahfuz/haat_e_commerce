@@ -1,54 +1,57 @@
 import 'package:flutter/material.dart';
 import 'package:haat_e_commerce/core/theme/app_colors.dart';
+import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/guest_auth_action.dart';
 
 class ProfileStatsSection extends StatelessWidget {
-  const ProfileStatsSection({super.key});
+  final bool userAuthorize;
+  const ProfileStatsSection({super.key, this.userAuthorize = false});
 
   @override
   Widget build(BuildContext context) {
     final theme = TextTheme.of(context);
-    
-    return Container(
-      height: 65,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
-      ),
-     
-      child: Row(
-          children: [
-            Expanded(
-              child: _StatItem(
-                onTap: () => debugPrint('Coupon Click'),
-                title: 'Coupons',
-                count: '2',
-                theme: theme,
-              ),
+
+    return userAuthorize
+        ? Container(
+            height: 65,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.border),
             ),
-            Expanded(
-              child: _StatItem(
-                onTap: () => debugPrint('Wishlist Click'),
-                title: 'Wishlist',
-                count: '5',
-                theme: theme,
-              ),
+
+            child: Row(
+              children: [
+                Expanded(
+                  child: _StatItem(
+                    onTap: () => debugPrint('Coupon Click'),
+                    title: 'Coupons',
+                    count: '2',
+                    theme: theme,
+                  ),
+                ),
+                Expanded(
+                  child: _StatItem(
+                    onTap: () => debugPrint('Wishlist Click'),
+                    title: 'Wishlist',
+                    count: '5',
+                    theme: theme,
+                  ),
+                ),
+                Expanded(
+                  child: _StatItem(
+                    onTap: () => debugPrint('History Click'),
+                    title: 'History',
+                    count: '12',
+                    theme: theme,
+                  ),
+                ),
+              ],
             ),
-            Expanded(
-              child: _StatItem(
-                onTap: () => debugPrint('History Click'),
-                title: 'History',
-                count: '12',
-                theme: theme,
-              ),
-            ),
-          ],
-        ),
-    );
+          )
+        : GuestAuthAction();
   }
 }
-
 
 class _StatItem extends StatelessWidget {
   const _StatItem({
@@ -67,7 +70,7 @@ class _StatItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12), 
+      borderRadius: BorderRadius.circular(12),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -79,3 +82,4 @@ class _StatItem extends StatelessWidget {
     );
   }
 }
+

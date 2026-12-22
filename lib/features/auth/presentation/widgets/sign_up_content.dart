@@ -25,7 +25,6 @@ class _SignUpContentState extends State<SignUpContent> {
   final GlobalKey<FormState> _globalKey = GlobalKey<FormState>();
 
   final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _phoneNumberController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
@@ -70,7 +69,7 @@ class _SignUpContentState extends State<SignUpContent> {
 
             Text(
               'Join Haat for faster checkout and order tracking',
-              style: theme.headlineLarge,
+              style: theme.bodyMedium,
               maxLines: 2,
             ),
 
@@ -126,6 +125,7 @@ class _SignUpContentState extends State<SignUpContent> {
       ),
     );
   }
+
 
   BlocConsumer<AuthBloc, AuthState> _createAccountSection(TextTheme theme) {
     return BlocConsumer<AuthBloc, AuthState>(
@@ -211,7 +211,7 @@ class _SignUpContentState extends State<SignUpContent> {
               context.read<AuthBloc>().add(
                 SignUpAuthEvent(
                   fullName: _fullNameController.text.trim(),
-                  phoneNumber: _phoneNumberController.text.trim(),
+      
                   email: _emailController.text.trim(),
                   password: _passwordController.text,
                 ),
@@ -226,7 +226,6 @@ class _SignUpContentState extends State<SignUpContent> {
     });
 
     _fullNameController.clear();
-    _phoneNumberController.clear();
     _emailController.clear();
     _passwordController.clear();
 
@@ -235,4 +234,5 @@ class _SignUpContentState extends State<SignUpContent> {
       _globalKey.currentState?.reset();
     });
   }
+
 }

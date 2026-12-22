@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:haat_e_commerce/core/theme/app_colors.dart';
 import 'package:haat_e_commerce/features/auth/presentation/pages/sign_in_screen.dart';
 import 'package:haat_e_commerce/features/auth/presentation/widgets/labeled_divider.dart';
 import 'package:haat_e_commerce/features/auth/presentation/widgets/social_sign_buttons.dart';
@@ -17,6 +18,7 @@ class _SocialSignUpSectionState extends State<SocialSignUpSection> {
   @override
   void initState() {
     super.initState();
+
     _loginRecognizer = TapGestureRecognizer()
       ..onTap = () {
         Navigator.push(
@@ -35,6 +37,7 @@ class _SocialSignUpSectionState extends State<SocialSignUpSection> {
   @override
   Widget build(BuildContext context) {
     final theme = TextTheme.of(context);
+
     return Column(
       children: [
         const LabeledDivider(),
@@ -54,14 +57,13 @@ class _SocialSignUpSectionState extends State<SocialSignUpSection> {
     return RichText(
       text: TextSpan(
         children: [
-          TextSpan(
-            text: 'Already have an account? ',
-            style: theme.headlineLarge,
-          ),
-
+          TextSpan(text: 'Already have an account? ', style: theme.bodyMedium),
           TextSpan(
             text: 'Sign in',
-            style: theme.headlineSmall?.copyWith(fontSize: 13),
+            style: theme.titleMedium?.copyWith(
+              fontSize: 13,
+              color: AppColors.accent,
+            ),
             recognizer: _loginRecognizer,
           ),
         ],

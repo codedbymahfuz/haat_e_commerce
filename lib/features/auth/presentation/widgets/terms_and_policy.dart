@@ -62,19 +62,25 @@ class _TermsAndPolicyState extends State<TermsAndPolicy> {
           child: RichText(
             text: TextSpan(
               children: [
-                TextSpan(text: 'I agree to the ', style: theme.headlineLarge),
+                TextSpan(text: 'I agree to the ', style: theme.bodyMedium),
 
                 TextSpan(
                   text: 'Terms ',
-                  style: theme.headlineSmall?.copyWith(fontSize: 13),
+                  style: theme.titleMedium?.copyWith(
+                  fontSize: 13,
+                  color: AppColors.accent,
+                ),
                   recognizer: _termsRecognizer,
                 ),
 
-                TextSpan(text: 'and ', style: theme.headlineLarge),
+                TextSpan(text: 'and ', style: theme.bodyMedium),
 
                 TextSpan(
                   text: 'Privacy Policy',
-                  style: theme.headlineSmall?.copyWith(fontSize: 13),
+                  style: theme.titleMedium?.copyWith(
+                  fontSize: 13,
+                  color: AppColors.accent,
+                ),
                   recognizer: _privacyRecognizer,
                 ),
               ],

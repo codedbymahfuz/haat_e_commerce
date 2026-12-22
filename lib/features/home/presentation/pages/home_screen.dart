@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:haat_e_commerce/app/navigation/cubit/main_navigation_cubit.dart';
 import 'package:haat_e_commerce/core/product_list/list_map.dart';
+import 'package:haat_e_commerce/core/theme/app_colors.dart';
 import 'package:haat_e_commerce/core/widgets/cart_button.dart';
 import 'package:haat_e_commerce/core/widgets/product_card_gridview.dart';
 import 'package:haat_e_commerce/core/widgets/search_box.dart';
+import 'package:haat_e_commerce/core/widgets/show_authorize_check_sheet.dart';
 import 'package:haat_e_commerce/features/auth/domain/entity/user_entity.dart';
 import 'package:haat_e_commerce/features/home/presentation/pages/widgets/home_flash_deals_section.dart';
 import 'package:haat_e_commerce/features/home/presentation/pages/widgets/home_categories_section.dart';
@@ -13,7 +15,10 @@ import 'package:haat_e_commerce/features/home/presentation/pages/widgets/banner_
 class HomeScreen extends StatefulWidget {
   final UserEntity? userData;
 
-  const HomeScreen({super.key, required this.userData});
+  const HomeScreen({
+    super.key,
+    required this.userData,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -27,6 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+
     guestUser = widget.userData == null;
     user = widget.userData;
   }
@@ -41,44 +47,53 @@ class _HomeScreenState extends State<HomeScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _homeHeadLine(theme, user, guestUser),
+
           const SizedBox(height: 13),
+
           Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SearchBox(),
-                  const SizedBox(height: 20),
+            child: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SearchBox(maxWidth: 450),
 
-                  SizedBox(
-                    height: MediaQuery.of(context).size.height * 0.2,
-                    child: BannerCard(),
+                      const SizedBox(height: 20),
+
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.2,
+                        child: BannerCard(),
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      HomeCategoriesSection(),
+
+                      const SizedBox(height: 12),
+
+                      HomeFlashDealsSection(
+                        onPressed: () {
+                          context
+                              .read<MainNavigationCubit>()
+                              .changeTabAndCategory(1, 'all');
+                        },
+                      ),
+
+                      const SizedBox(height: 10),
+
+                      Text(
+                        'Recommended for you',
+                        style: theme.titleLarge,
+                      ),
+
+                      const SizedBox(height: 10),
+
+                      ProductCardGridView(productsItem: products),
+                    ],
                   ),
-
-                  const SizedBox(height: 20),
-
-                  HomeCategoriesSection(),
-
-                  const SizedBox(height: 12),
-
-                  HomeFlashDealsSection(
-                    onPressed: () {
-                      context.read<MainNavigationCubit>().changeTabAndCategory(
-                        1,
-                        'all',
-                      );
-                    },
-                  ),
-
-                  const SizedBox(height: 10),
-
-                  Text('Recommended for you', style: theme.headlineMedium),
-
-                  const SizedBox(height: 10),
-
-                  ProductCardGridView(productsItem: products),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
@@ -97,24 +112,55 @@ class _HomeScreenState extends State<HomeScreen> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              guestUser ? '' : 'Delivery to Sarishabari',
-              style: theme.labelMedium,
-            ),
+            if (!guestUser)
+              Text(
+                'Delivery to Sarishabari',
+                style: theme.labelMedium,
+              )
+            else
+              Text(
+                'Guest User',
+                style: theme.labelMedium,
+              ),
+
             const SizedBox(height: 7),
-            Text(
-              guestUser
-                  ? 'Welcome, Guest!'
-                  : 'Welcome, ${user?.name ?? 'User'}!',
-              textAlign: TextAlign.start,
-              style: theme.titleMedium?.copyWith(fontSize: 17),
-            ),
+
+            if (guestUser)
+              Row(
+                children: [
+                  Text(
+                    'Welcome!',
+                    style: theme.titleLarge,
+                  ),
+
+                  TextButton(
+                    onPressed: () {
+                      showAuthorizeCheckSheet(context: context);
+                    },
+                    child: Text(
+                      'Sign In',
+                      style: theme.titleMedium?.copyWith(
+                        color: AppColors.accent,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            else
+              Text(
+                'Welcome, ${userData?.name ?? 'User'}!',
+                textAlign: TextAlign.start,
+                style: theme.titleMedium?.copyWith(fontSize: 17),
+              ),
           ],
         ),
+
         CartButton(
           itemCount: 1,
           onTap: () {
-            context.read<MainNavigationCubit>().changeTabAndCategory(3, 'all');
+            context
+                .read<MainNavigationCubit>()
+                .changeTabAndCategory(3, 'all');
           },
         ),
       ],

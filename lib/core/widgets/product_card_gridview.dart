@@ -47,3 +47,48 @@ class ProductCardGridView extends StatelessWidget {
     );
   }
 }
+
+ class SliverProductCardGridView extends StatelessWidget {
+  final List<Map<String, Object>> productsItem;
+  const SliverProductCardGridView({super.key, required this.productsItem});
+
+  @override
+  Widget build(BuildContext context) {
+    final int crossAxisCount;
+    double screenWidth = MediaQuery.of(context).size.width;
+
+    if (screenWidth <= 500) {
+      crossAxisCount = 2;
+    } else if (screenWidth < 820) {
+      crossAxisCount = 3;
+    } else if (screenWidth < 1250) {
+      crossAxisCount = 4;
+    } else {
+      crossAxisCount = 6;
+    }
+
+    // GridView.builder এর বদলে SliverGrid.builder ব্যবহার করা হয়েছে
+    return SliverGrid.builder(
+      itemCount: productsItem.length,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        crossAxisSpacing: 10,
+        mainAxisSpacing: 10,
+        mainAxisExtent: 300,
+      ),
+      itemBuilder: (context, index) {
+        final item = productsItem[index];
+
+        return ProductCard(
+          product: item,
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ProductDetailsScreen()),
+            );
+          },
+        );
+      },
+    );
+  }
+}
