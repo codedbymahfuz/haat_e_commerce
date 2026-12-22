@@ -85,7 +85,12 @@ class _SocialSignUpSectionState extends State<SocialSignUpSection> {
             borderRadius: BorderRadius.circular(10),
           ),
 
-          child: Center(child: Text(title, style: theme.headlineSmall)),
+          child: Center(
+            child: Text(
+              title,
+              style: theme.titleMedium?.copyWith(color: AppColors.accent),
+            ),
+          ),
         ),
       ),
     );
@@ -97,12 +102,15 @@ class _SocialSignUpSectionState extends State<SocialSignUpSection> {
         children: [
           TextSpan(
             text: 'Already have an account? ',
-            style: theme.headlineLarge,
+            style: theme.bodyMedium,
           ),
 
           TextSpan(
             text: 'Sign in',
-            style: theme.headlineSmall?.copyWith(fontSize: 13),
+            style: theme.titleMedium?.copyWith(
+                  fontSize: 13,
+                  color: AppColors.accent,
+                ),
             recognizer: _loginRecognizer,
           ),
         ],

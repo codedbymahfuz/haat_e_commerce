@@ -5,7 +5,8 @@ import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/prof
 import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/user_profile_header.dart';
 
 class DesktopProfileScreenLayout extends StatelessWidget {
-  const DesktopProfileScreenLayout({super.key});
+   final bool userAuthorize;
+  const DesktopProfileScreenLayout({super.key, this.userAuthorize = false});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class DesktopProfileScreenLayout extends StatelessWidget {
           color: AppColors.primary,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [SizedBox(height: 30), _ProfileSidebarMenu()],
+            children:  [SizedBox(height: 30), _ProfileSidebarMenu(userAuthorize: userAuthorize,)],
           ),
         ),
 
@@ -31,6 +32,8 @@ class DesktopProfileScreenLayout extends StatelessWidget {
               const SizedBox(height: 25),
               const SizedBox(width: 700, child: ProfileStatsSection()),
               const SizedBox(height: 100),
+
+              if(userAuthorize)
               SizedBox(width: 350, child: PrimaryButton(
                 title: 'Sign out',
                 onTap: () {
@@ -48,7 +51,8 @@ class DesktopProfileScreenLayout extends StatelessWidget {
 }
 
 class _ProfileSidebarMenu extends StatelessWidget {
-  const _ProfileSidebarMenu();
+  final bool userAuthorize;
+  const _ProfileSidebarMenu({required this.userAuthorize});
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +60,10 @@ class _ProfileSidebarMenu extends StatelessWidget {
 
     return Column(
       children: [
-        _buildSidebarItem(
+
+        if(userAuthorize)...[
+
+          _buildSidebarItem(
           onTap: () {},
           title: 'My orders',
           icon: Icons.shopping_bag_outlined,
@@ -91,6 +98,33 @@ class _ProfileSidebarMenu extends StatelessWidget {
           textTheme: textTheme,
         ),
         _customDivider(),
+
+        ],
+
+        _buildSidebarItem(
+          onTap: () => debugPrint('Track order Click'),
+          title: 'Track an order',
+          icon: Icons.track_changes,
+          textTheme: textTheme,
+        ),
+
+         _customDivider(),
+        _buildSidebarItem(
+          onTap: () {},
+          title: 'Dark mode',
+          icon: Icons.dark_mode_outlined,
+          textTheme: textTheme,
+        ),
+        _customDivider(),
+        _buildSidebarItem(
+          onTap: () {},
+          title: 'Help & support',
+          icon: Icons.help_outline,
+          textTheme: textTheme,
+        ),
+        _customDivider(),
+
+        
       ],
     );
   }

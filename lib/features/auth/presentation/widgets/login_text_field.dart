@@ -76,7 +76,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
                   _isPasswordHidden ? 'Show' : 'Hide',
                   style: TextTheme.of(
                     context,
-                  ).headlineSmall?.copyWith(fontSize: 13),
+                  ).titleMedium?.copyWith(fontSize: 13, color: AppColors.accent),
                 ),
               )
             : null,

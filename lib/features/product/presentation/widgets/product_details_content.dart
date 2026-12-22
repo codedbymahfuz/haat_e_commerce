@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:haat_e_commerce/core/theme/app_colors.dart';
 import 'package:haat_e_commerce/features/product/presentation/widgets/cart_action_section.dart';
+import 'package:haat_e_commerce/features/product/presentation/widgets/description.dart';
 import 'package:haat_e_commerce/features/product/presentation/widgets/product_colors_list_section.dart';
-import 'package:haat_e_commerce/features/product/presentation/widgets/product_image_list.dart';
-import 'package:haat_e_commerce/features/product/presentation/widgets/product_stock_badge.dart';
+import 'package:haat_e_commerce/features/product/presentation/widgets/product_images_slider.dart';
+import 'package:haat_e_commerce/features/product/presentation/widgets/stock_progress_bar.dart';
 import 'package:haat_e_commerce/features/product/presentation/widgets/rating_rate_section.dart';
-import 'package:haat_e_commerce/features/product/presentation/widgets/shipping_and_services.dart';
 import 'package:haat_e_commerce/features/product/presentation/widgets/size_list_section.dart';
+import 'package:haat_e_commerce/features/product/presentation/widgets/specifications.dart';
 import 'package:haat_e_commerce/features/product/presentation/widgets/top_headline.dart';
 
 class ProductDetailsContent extends StatelessWidget {
-  const ProductDetailsContent({super.key});
+  final int productStock;
+  const ProductDetailsContent({super.key, this.productStock = 10});
 
   @override
   Widget build(BuildContext context) {
@@ -29,38 +31,16 @@ class ProductDetailsContent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ProductImageList(imageList: 5),
+                ProductImageSlider(),
 
-                const SizedBox(height: 9),
+                _buildTagChip(
+                  padding: const EdgeInsets.all(5),
+                  color: AppColors.cardMintBg,
 
-                Center(
                   child: Text(
-                    'Swipe for more photos',
-                    style: theme.titleSmall?.copyWith(fontSize: 13),
+                    'Sonic',
+                    style: theme.titleMedium?.copyWith(color: AppColors.accent),
                   ),
-                ),
-
-                Row(
-                  children: [
-                    _buildTagChip(
-                      padding: const EdgeInsets.all(5),
-                      color: AppColors.cardMintBg,
-
-                      child: Text(
-                        'Sonic',
-                        style: theme.titleMedium?.copyWith(
-                          color: AppColors.accent,
-                        ),
-                      ),
-                    ),
-                    const Spacer(),
-                    Text('4.8', style: theme.titleMedium),
-                    const SizedBox(width: 4),
-                    Text(
-                      '(1240 reviews)',
-                      style: theme.titleSmall?.copyWith(fontSize: 13),
-                    ),
-                  ],
                 ),
 
                 const SizedBox(height: 9),
@@ -80,52 +60,64 @@ class ProductDetailsContent extends StatelessWidget {
                         decoration: TextDecoration.lineThrough,
                       ),
                     ),
-                    const SizedBox(width: 10),
+                   
+                    Spacer(),
                     _buildTagChip(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 2,
+                        horizontal: 12,
+                        vertical: 7,
                       ),
                       color: AppColors.cardCreamBg,
-                      child: Text(
-                        'Save ৳1,210',
-                        style: theme.titleMedium?.copyWith(
-                          color: AppColors.accentBrown,
-                        ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.sell_outlined,
+                            size: 14,
+                            color: Color(0xFF7A4100),
+                          ),
+
+                          SizedBox(width: 6),
+                          Text(
+                            'Save ৳1,210',
+                            style: theme.titleMedium?.copyWith(
+                              color: AppColors.accentBrown,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 13),
 
-                ProductStockBadge(productStock: 0),
+                StockProgressBar(currentStock: 10, totalStock: 100),
 
                 const SizedBox(height: 12),
-
-                Text(
-                  'Colour',
-                  style: theme.titleMedium?.copyWith(fontSize: 15),
-                ),
-
-                const SizedBox(height: 10),
 
                 ProductColorsListSection(),
 
                 const SizedBox(height: 14),
 
-                //_isFashion(theme),
-
                 SizeListSection(),
 
-                const ShippingAndServices(),
+                const SizedBox(height: 10),
 
+                Description(),
+
+                const SizedBox(height: 10),
+
+                Specifications(),
+
+               
                 const SizedBox(height: 10),
 
                 Text('Ratings', style: theme.titleMedium),
                 const SizedBox(height: 10),
 
-                const RatingRateSection(),
+                RatingRateSection(),
+
+                const SizedBox(height: 10),
               ],
             ),
           ),
@@ -133,12 +125,11 @@ class ProductDetailsContent extends StatelessWidget {
 
         const SizedBox(height: 17),
 
-        const CartActionSection(),
+        CartActionSection(isGuest: productStock == 0 ? true : false),
         const SizedBox(height: 7),
       ],
     );
   }
-
 
   Widget _buildTagChip({
     required EdgeInsetsGeometry padding,
@@ -149,7 +140,7 @@ class ProductDetailsContent extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8.0),
       ),
       child: child,
     );

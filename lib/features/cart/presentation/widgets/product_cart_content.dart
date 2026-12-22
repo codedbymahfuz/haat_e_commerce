@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:haat_e_commerce/core/theme/app_colors.dart';
 import 'package:haat_e_commerce/core/widgets/primary_button.dart';
+import 'package:haat_e_commerce/core/widgets/show_authorize_check_sheet.dart';
 import 'package:haat_e_commerce/features/cart/presentation/pages/empty_cart.dart';
 import 'package:haat_e_commerce/features/cart/presentation/widgets/cart_coupon_section.dart';
 import 'package:haat_e_commerce/features/cart/presentation/widgets/cart_product_card.dart';
@@ -28,27 +29,36 @@ class _ProductCartContentState extends State<ProductCartContent> {
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-            
                 Row(
                   children: [
                     Text(
-                  'My cart',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 25),
-                ),
+                      'My cart',
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleLarge?.copyWith(fontSize: 25),
+                    ),
 
-                const SizedBox(width: 8),
+                    const SizedBox(width: 8),
 
-                   Padding(
-                     padding: const EdgeInsets.only(top: 9),
-                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: AppColors.softGreen,
-                        borderRadius: BorderRadius.circular(13)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 9),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.softGreen,
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                        child: Text(
+                          '2 Items',
+                          style: theme.labelMedium?.copyWith(
+                            color: AppColors.accent,
+                          ),
+                        ),
                       ),
-                      child: Text('2 Items', style: theme.headlineSmall?.copyWith(fontSize: 13),),
-                     ),
-                   )
+                    ),
                   ],
                 ),
 
@@ -85,7 +95,11 @@ class _ProductCartContentState extends State<ProductCartContent> {
 
                       ConstrainedBox(
                         constraints: BoxConstraints(maxWidth: 300),
-                        child: PrimaryButton(title: 'Checkout'),
+                        child: PrimaryButton(
+                          title: 'Checkout',
+                          onTap: () =>
+                              showAuthorizeCheckSheet(context: context),
+                        ),
                       ),
 
                       const SizedBox(height: 20),

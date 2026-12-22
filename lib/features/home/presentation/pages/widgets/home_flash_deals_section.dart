@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:haat_e_commerce/core/theme/app_colors.dart';
 import 'package:haat_e_commerce/core/widgets/product_card.dart';
 import 'package:haat_e_commerce/core/product_list/list_map.dart';
 import 'package:haat_e_commerce/features/product/presentation/pages/product_details_screen.dart';
@@ -16,11 +17,13 @@ class HomeFlashDealsSection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Flash deals', style: theme.headlineMedium),
+            Text('Flash deals', style: theme.titleLarge),
 
             TextButton(
               onPressed: onPressed,
-              child: Text('See All', style: theme.headlineSmall),
+              child: Text('See All', style: theme.titleMedium?.copyWith(
+                color: AppColors.accent
+              )),
             ),
           ],
         ),
@@ -31,7 +34,6 @@ class HomeFlashDealsSection extends StatelessWidget {
           height: 300,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-
             shrinkWrap: true,
             itemCount: products.length,
             itemBuilder: (context, index) {

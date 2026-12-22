@@ -53,7 +53,7 @@ class _SignUpContentState extends State<SignUpContent> {
 
             Text(
               'Join Haat for faster checkout and order tracking',
-              style: theme.headlineLarge,
+              style: theme.bodyMedium,
               maxLines: 2,
             ),
 
@@ -138,10 +138,5 @@ class _SignUpContentState extends State<SignUpContent> {
     );
   }
 
-  // void _clearTextField() {
-  //   _fullNameController.clear();
-  //   _phoneNumberController.clear();
-  //   _emailController.clear();
-  //   _passwordController.clear();
-  // }
+ 
 }

@@ -5,7 +5,8 @@ import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/user
 import 'package:haat_e_commerce/features/profile/presentation/pages/widgets/settings_section.dart';
 
 class ProfileScreenContent extends StatelessWidget {
-  const ProfileScreenContent({super.key});
+   final bool userAuthorize;
+  const ProfileScreenContent({super.key, this.userAuthorize = false});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,9 @@ class ProfileScreenContent extends StatelessWidget {
             SettingsSection(),
 
             const SizedBox(height: 20),
-
+             
+             if(userAuthorize)...[
+              
             PrimaryButton(
               title: 'Sign out',
               onTap: () {
@@ -40,6 +43,7 @@ class ProfileScreenContent extends StatelessWidget {
             ),
 
             const SizedBox(height: 30),
+             ]
           ],
         ),
       ),

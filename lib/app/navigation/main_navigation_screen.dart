@@ -17,13 +17,22 @@ class MainNavigationScreen extends StatefulWidget {
 }
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
-  final List<Widget> _pages = [
-    HomeScreen(),
-    ProductShopScreen(),
-    ProductWishlist(),
-    ProductCartScreen(),
-    ProfileScreen(),
-  ];
+  
+
+  final List<Widget?> _pages = List.filled(5, null);
+
+ 
+  Widget _createPage(int index) {
+    final builders = [
+      () => const HomeScreen(),
+      () => const ProductShopScreen(),
+      () => const ProductWishlist(),
+      () => const ProductCartScreen(),
+      () => const ProfileScreen(),
+    ];
+    return builders[index]();
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = TextTheme.of(context);
@@ -31,6 +40,9 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     return BlocBuilder<MainNavigationCubit, MainNavigationState>(
       builder: (context, state) {
         final currentIndex = state.tabIndex;
+
+        _pages[currentIndex] ??= _createPage(currentIndex);
+
         return Scaffold(
           backgroundColor: AppColors.background,
           appBar: _appBar(),
@@ -38,7 +50,12 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             context: context,
             removeTop: true,
             removeBottom: true,
-            child: IndexedStack(index: currentIndex, children: _pages),
+            child: IndexedStack(
+              index: currentIndex,
+              children: _pages
+                  .map((page) => page ?? const SizedBox.shrink())
+                  .toList(),
+            ),
           ),
 
           bottomNavigationBar: ConstrainedBox(

@@ -19,8 +19,26 @@ class ValidatorTextField {
       return 'Please Enter Password';
     }
     if (password.length < 6) {
-      return 'Password minimum 6 characters';
+      return "Password must be at least 6 characters";
     }
+    return null;
+  }
+
+  static String? confirmPasswordValidCheck({
+    String? newPassword,
+    String? confirmPassword,
+  }) {
+    if (newPassword == null || newPassword.isEmpty) {
+      return "Please confirm your new password";
+    }
+    if (newPassword.length < 6) {
+      return "Password must be at least 6 characters";
+    }
+
+    if (confirmPassword != newPassword) {
+      return "Confirm password does not match";
+    }
+
     return null;
   }
 

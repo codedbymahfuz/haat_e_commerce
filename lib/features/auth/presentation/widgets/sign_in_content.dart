@@ -5,6 +5,7 @@ import 'package:haat_e_commerce/core/helpers/animated_message.dart';
 import 'package:haat_e_commerce/core/theme/app_colors.dart';
 import 'package:haat_e_commerce/core/utils/validation/validator.dart';
 import 'package:haat_e_commerce/core/widgets/primary_button.dart';
+import 'package:haat_e_commerce/features/auth/presentation/pages/reset_mail_verify_screen.dart';
 import 'package:haat_e_commerce/features/auth/presentation/pages/sign_up_screen.dart';
 import 'package:haat_e_commerce/features/auth/presentation/widgets/login_text_field.dart';
 
@@ -68,7 +69,7 @@ class _SignInContentState extends State<SignInContent> {
 
               Text(
                 'Sign in to track orders and save favourites',
-                style: theme.headlineLarge,
+                style: theme.bodyMedium,
               ),
 
               const SizedBox(height: 15),
@@ -90,6 +91,22 @@ class _SignInContentState extends State<SignInContent> {
                 controller: _passwordController,
                 validator: (value) =>
                     ValidatorTextField.passwordValidCheck(password: value),
+              ),
+
+              const SizedBox(height: 18),
+
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    showResetmailVerifySheet(context: context);
+                   
+                  },
+                  child: Text(
+                    'Forgot Password',
+                    style: TextStyle(color: Colors.red.shade400),
+                  ),
+                ),
               ),
 
               const SizedBox(height: 18),
@@ -117,12 +134,55 @@ class _SignInContentState extends State<SignInContent> {
               PrimaryButton(
                 title: 'Continue as guest',
                 buttonColor: AppColors.softGreen,
-                textStyle: theme.headlineSmall,
+                textStyle: theme.titleMedium?.copyWith(color: AppColors.accent),
                 border: Border.all(color: Colors.transparent),
-                onTap: () {
+                onTap: () async {
+                  FocusScope.of(context).unfocus();
+
+                  showDialog(
+                    context: context,
+                    barrierDismissible: false,
+                    builder: (context) => Dialog(
+                      backgroundColor: AppColors.primary,
+                      elevation: 4,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 20,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'Entering as Guest',
+                              style: theme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Setting up your workspace...',
+                              style: theme.labelMedium
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+
+                  await Future.delayed(const Duration(milliseconds: 200));
+
+                  if (!context.mounted) return;
+
                   Navigator.pushAndRemoveUntil(
                     context,
-                    MaterialPageRoute(builder: (_) => MainNavigationScreen()),
+                    MaterialPageRoute(
+                      builder: (_) => const MainNavigationScreen(),
+                    ),
                     (route) => false,
                   );
                 },
@@ -138,7 +198,9 @@ class _SignInContentState extends State<SignInContent> {
 
                       TextSpan(
                         text: 'Create account',
-                        style: theme.headlineSmall,
+                        style: theme.titleMedium?.copyWith(
+                          color: AppColors.accent,
+                        ),
                         recognizer: _signUpRecognizer,
                       ),
                     ],
